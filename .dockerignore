@@ -1,0 +1,9 @@
+.git
+**/.git
+**/bin
+**/obj
+publish
+Dockerfile
+.dockerignore
+*.bat
+*.sh

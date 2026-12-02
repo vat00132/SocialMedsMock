@@ -7,7 +7,8 @@ namespace SocialMedsMock.Services
     {
         public static AuthResponse GetAuthResponse() => new AuthResponse
         {
-            AccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+            // JWT, подписанный хардкодным ключом мока (см. MockJwt.SigningKey)
+            AccessToken = MockJwt.GenerateToken(),
             TokenType = "Bearer"
         };
 
@@ -25,6 +26,23 @@ namespace SocialMedsMock.Services
                         {
                             RecipeId = "03900000-0003-7000-8000-000000000003",
                             MedsFull = "Аспирин 500мг №10 табл.",
+                            MedsPars = new MedsPars
+                            {
+                                Mnn = "Ацетилсалициловая кислота",
+                                Dose = "500 мг",
+                                LekForma = "таблетки"
+                            },
+                            Sales = new List<SaleInfo>
+                            {
+                                new SaleInfo
+                                {
+                                    PharmacistId = "pharmacist-001",
+                                    CashDeskId = "cash-001",
+                                    TotalAmount = "500.00",
+                                    Comment = "Отпущено 1 упаковка",
+                                    CreatedAt = "2026-11-19T16:34:00.000+11:00"
+                                }
+                            },
                             RecDate = "2026-11-01",
                             RecExpperiod = "2026-12-01"
                         }
